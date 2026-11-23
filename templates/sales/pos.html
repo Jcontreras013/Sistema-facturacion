@@ -406,21 +406,23 @@ function highlightCartActive() {
     });
 }
 
-function renderProductSearchResults(term) {
+function renderProductSearchResults(term, showAllIfEmpty) {
     const results = document.getElementById('productSearchResults');
     const t = (term || '').toLowerCase();
     searchActiveIndex = -1;
 
-    if (!t) {
+    if (!t && !showAllIfEmpty) {
         results.style.display = 'none';
         results.innerHTML = '';
         searchMatches = [];
         return;
     }
 
-    searchMatches = PRODUCTS.filter(p =>
-        p.name.toLowerCase().includes(t) || p.code.toLowerCase().includes(t) || (p.barcode && p.barcode.toLowerCase().includes(t))
-    );
+    searchMatches = t
+        ? PRODUCTS.filter(p =>
+            p.name.toLowerCase().includes(t) || p.code.toLowerCase().includes(t) || (p.barcode && p.barcode.toLowerCase().includes(t))
+          )
+        : PRODUCTS.slice(0, 50);
 
     results.innerHTML = '';
     if (!searchMatches.length) {
@@ -1010,6 +1012,7 @@ function runFKeyAction(key) {
         case 'F2':
             searchBox.focus();
             searchBox.select();
+            renderProductSearchResults(searchBox.value, true);
             break;
         case 'F3':
             clientSearch.focus();
