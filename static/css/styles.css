@@ -16,6 +16,7 @@
     --empty-state-icon: #c7d8ce;
     --danger-badge-bg: #fdecea;
     --danger-badge-ink: #d64545;
+    --scroll-shadow: rgba(16, 40, 27, 0.45);
     --radius-lg: 1rem;
     --radius-md: 0.75rem;
     --radius-sm: 0.5rem;
@@ -46,6 +47,7 @@
     --empty-state-icon: #3c4e44;
     --danger-badge-bg: #3a1f1d;
     --danger-badge-ink: #f0796a;
+    --scroll-shadow: rgba(0, 0, 0, 0.55);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -296,6 +298,39 @@ a:hover {
    tres líneas, en vez de eso el usuario desliza para ver el resto de las columnas. */
 .table-responsive .table {
     white-space: nowrap;
+}
+
+/* Sombra de scroll: si una tabla responsiva tiene más columnas de las que caben,
+   esto deja una sombra visible en el borde por donde se puede seguir deslizando,
+   para que no se sienta como una tabla "cortada" o rota. Las clases las agrega/quita
+   el script de base.html según haga falta (hay overflow real y no se llegó al final). */
+.table-responsive {
+    position: relative;
+}
+.table-responsive::before,
+.table-responsive::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+.table-responsive::before {
+    left: 0;
+    background: linear-gradient(to right, var(--scroll-shadow), rgba(0, 0, 0, 0));
+}
+.table-responsive::after {
+    right: 0;
+    background: linear-gradient(to left, var(--scroll-shadow), rgba(0, 0, 0, 0));
+}
+.table-responsive.can-scroll-left::before {
+    opacity: 1;
+}
+.table-responsive.can-scroll-right::after {
+    opacity: 1;
 }
 
 /* ---------- Page header ---------- */

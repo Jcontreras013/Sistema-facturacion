@@ -212,6 +212,29 @@
 {% if user.is_authenticated %}
 <script src="{% static 'js/offline.js' %}"></script>
 {% endif %}
+<script>
+(function () {
+    // Marca cada tabla responsiva con can-scroll-left/can-scroll-right según haga
+    // falta, para que se vea la sombra solo del lado donde de verdad hay más
+    // contenido (ver .table-responsive::before/::after en styles.css).
+    function update(el) {
+        var canLeft = el.scrollLeft > 1;
+        var canRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+        el.classList.toggle('can-scroll-left', canLeft);
+        el.classList.toggle('can-scroll-right', canRight);
+    }
+    function initAll() {
+        document.querySelectorAll('.table-responsive').forEach(function (el) {
+            update(el);
+            el.addEventListener('scroll', function () { update(el); });
+        });
+    }
+    document.addEventListener('DOMContentLoaded', initAll);
+    window.addEventListener('resize', function () {
+        document.querySelectorAll('.table-responsive').forEach(update);
+    });
+})();
+</script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>
