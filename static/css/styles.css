@@ -654,10 +654,16 @@ a:hover {
     color: #fff;
 }
 
+/* Las páginas "documento" (factura, nota de crédito) son el único lugar del
+   sistema que representa un documento fiscal imprimible, no una pantalla de
+   trabajo más: se elevan con una sombra más marcada y una franja de color
+   arriba para que se noten distintas al resto de las tarjetas de la app. */
 .invoice-box {
     max-width: 720px;
     margin: 0 auto;
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border-top: 4px solid var(--brand);
 }
 
 /* ---------- Login ---------- */
@@ -832,6 +838,11 @@ a:hover {
 
     body {
         background: #fff !important;
+    }
+
+    .invoice-box {
+        box-shadow: none;
+        border-top: none;
     }
 
     @page thermal80 {
