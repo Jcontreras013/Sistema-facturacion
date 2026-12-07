@@ -91,12 +91,12 @@
 </head>
 <body>
 {% if user.is_authenticated %}
-<nav class="navbar navbar-expand-xxl navbar-dark app-navbar sticky-top">
+<nav class="navbar navbar-expand-xl navbar-dark app-navbar sticky-top">
     <div class="container-fluid">
-        <a class="navbar-brand fw-bold" href="{% url 'core:dashboard' %}"><span class="brand-badge"><i class="bi bi-shop"></i></span> JC-POS</a>
+        <a class="navbar-brand fw-bold" href="{% url 'core:dashboard' %}"><span class="brand-badge"><i class="bi bi-shop"></i></span> <span class="brand-text">JC-POS</span></a>
         <div class="d-flex align-items-center">
-            <button type="button" class="install-app-btn d-xxl-none me-2" title="Instalar app" aria-label="Instalar JC-POS como aplicación"><i class="bi bi-download"></i></button>
-            <button type="button" class="theme-toggle-btn d-xxl-none me-2" title="Cambiar a modo oscuro" aria-label="Cambiar entre modo claro y oscuro"><i class="bi bi-moon-stars"></i></button>
+            <button type="button" class="install-app-btn d-xl-none me-2" title="Instalar app" aria-label="Instalar JC-POS como aplicación"><i class="bi bi-download"></i></button>
+            <button type="button" class="theme-toggle-btn d-xl-none me-2" title="Cambiar a modo oscuro" aria-label="Cambiar entre modo claro y oscuro"><i class="bi bi-moon-stars"></i></button>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -149,10 +149,10 @@
                 {% endif %}
             </ul>
             <ul class="navbar-nav align-items-lg-center">
-                <li class="nav-item me-lg-2 d-none d-xxl-block">
+                <li class="nav-item me-lg-2 d-none d-xl-block">
                     <button type="button" class="install-app-btn" title="Instalar app" aria-label="Instalar JC-POS como aplicación"><i class="bi bi-download"></i></button>
                 </li>
-                <li class="nav-item me-lg-2 d-none d-xxl-block">
+                <li class="nav-item me-lg-2 d-none d-xl-block">
                     <button type="button" class="theme-toggle-btn" title="Cambiar a modo oscuro" aria-label="Cambiar entre modo claro y oscuro"><i class="bi bi-moon-stars"></i></button>
                 </li>
                 <li class="nav-item"><span class="user-chip"><i class="bi bi-person-circle"></i> {{ user.username }}{% if is_admin %} (admin){% else %} (cajero){% endif %}</span></li>
