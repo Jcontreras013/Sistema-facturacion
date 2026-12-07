@@ -196,7 +196,7 @@
 </div>
 {% endif %}
 
-<div class="container-fluid py-4 px-4">
+<div class="container-fluid py-4 px-4 app-main">
     {% if messages %}
         {% for message in messages %}
             <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show no-print" role="alert">
@@ -207,6 +207,12 @@
     {% endif %}
     {% block content %}{% endblock %}
 </div>
+
+{% if user.is_authenticated %}
+<footer class="app-footer no-print">
+    <div class="container-fluid">JC-POS · Jc-System</div>
+</footer>
+{% endif %}
 
 <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
 {% if user.is_authenticated %}

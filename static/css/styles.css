@@ -64,6 +64,24 @@ body {
         var(--bg);
     color: var(--ink);
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Para que las páginas con poco contenido (listas cortas de 2-3 filas) no dejen
+   un hueco vacío enorme debajo: el contenido crece para empujar el pie al fondo
+   del viewport, y en páginas largas el pie simplemente queda después del resto. */
+.app-main {
+    flex: 1 0 auto;
+}
+
+.app-footer {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
 }
 
 h1, h2, h3, h4, h5, h6 {
