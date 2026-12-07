@@ -1,4 +1,18 @@
+/* Tipografía propia en vez de la fuente de sistema por defecto de Bootstrap,
+   para que la app se sienta como un producto con marca y no una plantilla
+   genérica. Se vendoriza localmente (no CDN) porque el sistema debe seguir
+   funcionando sin internet; es una fuente variable, cubre de 100 a 900 en
+   un solo archivo. */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
+    --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --brand: #14804a;
     --brand-dark: #0d5c35;
     --brand-darker: #0a4527;
@@ -63,6 +77,7 @@ body {
         radial-gradient(900px 420px at -10% 0%, rgba(242, 169, 34, 0.08), transparent),
         var(--bg);
     color: var(--ink);
+    font-family: var(--font-sans);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
