@@ -53,7 +53,13 @@
                 <td>L {{ session.cash_sales_total|floatformat:2 }}</td>
                 <td>{% if session.expected_amount is not None %}L {{ session.expected_amount|floatformat:2 }}{% else %}—{% endif %}</td>
                 <td>{% if session.counted_amount is not None %}L {{ session.counted_amount|floatformat:2 }}{% else %}—{% endif %}</td>
-                <td>{% if session.difference is not None %}L {{ session.difference|floatformat:2 }}{% else %}—{% endif %}</td>
+                <td>
+                    {% if session.difference is not None %}
+                        {% if session.difference > 0 %}<span class="text-success">+L {{ session.difference|floatformat:2 }}</span>
+                        {% elif session.difference < 0 %}<span class="text-danger">-L {{ session.difference|floatformat:2|cut:"-" }}</span>
+                        {% else %}L {{ session.difference|floatformat:2 }}{% endif %}
+                    {% else %}—{% endif %}
+                </td>
             </tr>
         {% empty %}
             <tr><td colspan="8">
