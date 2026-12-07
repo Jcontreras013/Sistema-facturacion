@@ -333,6 +333,12 @@ a:hover {
     opacity: 1;
 }
 
+.date-range-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
 /* ---------- Page header ---------- */
 
 .page-header {

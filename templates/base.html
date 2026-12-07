@@ -235,6 +235,45 @@
     });
 })();
 </script>
+<script>
+(function () {
+    // Botones de atajo para los filtros "Desde"/"Hasta" de los reportes.
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function fmt(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    document.querySelectorAll('.date-range-presets').forEach(function (group) {
+        var form = group.closest('form');
+        var fromInput = form && form.querySelector('input[name="from"]');
+        var toInput = form && form.querySelector('input[name="to"]');
+        if (!fromInput || !toInput) return;
+        group.querySelectorAll('button[data-range]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var today = new Date();
+                var from = today;
+                var to = today;
+                switch (btn.dataset.range) {
+                    case 'week':
+                        from = new Date(today);
+                        from.setDate(today.getDate() - today.getDay());
+                        break;
+                    case 'month':
+                        from = new Date(today.getFullYear(), today.getMonth(), 1);
+                        break;
+                    case 'last_month':
+                        from = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+                        to = new Date(today.getFullYear(), today.getMonth(), 0);
+                        break;
+                    case 'year':
+                        from = new Date(today.getFullYear(), 0, 1);
+                        break;
+                }
+                fromInput.value = fmt(from);
+                toInput.value = fmt(to);
+                form.submit();
+            });
+        });
+    });
+})();
+</script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>
