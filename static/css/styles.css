@@ -218,6 +218,7 @@ a:hover {
 .stat-card.stat-blue { background: linear-gradient(135deg, #2b6cb0 0%, #1a4a7a 100%); }
 .stat-card.stat-amber { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); }
 .stat-card.stat-slate { background: linear-gradient(135deg, #64748b 0%, #414c5c 100%); }
+.stat-card.stat-danger { background: linear-gradient(135deg, #d9534f 0%, #a32d2a 100%); }
 
 /* ---------- Buttons ---------- */
 

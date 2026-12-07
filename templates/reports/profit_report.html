@@ -53,8 +53,8 @@
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card stat-card stat-brand p-3 text-white">
-            <i class="bi bi-graph-up-arrow stat-icon"></i>
+        <div class="card stat-card {% if total_profit < 0 %}stat-danger{% else %}stat-brand{% endif %} p-3 text-white">
+            <i class="bi {% if total_profit < 0 %}bi-graph-down-arrow{% else %}bi-graph-up-arrow{% endif %} stat-icon"></i>
             <div class="small opacity-75">Ganancia bruta</div>
             <div class="fs-3 fw-bold">L {{ total_profit|floatformat:2 }}</div>
         </div>
