@@ -90,7 +90,12 @@
                         </td>
                     </tr>
                 {% empty %}
-                    <tr><td colspan="4" class="text-muted">Sin lotes registrados todavía. Se crean automáticamente al recibir órdenes de compra con fecha de vencimiento.</td></tr>
+                    <tr><td colspan="4">
+                        <div class="empty-state py-3">
+                            <i class="bi bi-box-seam"></i>
+                            <p>Sin lotes registrados todavía. Se crean automáticamente al recibir órdenes de compra con fecha de vencimiento.</p>
+                        </div>
+                    </td></tr>
                 {% endfor %}
                 </tbody>
             </table>
@@ -112,7 +117,12 @@
                         <td>{{ m.user|default:"—" }}</td>
                     </tr>
                 {% empty %}
-                    <tr><td colspan="6" class="text-muted">Sin movimientos registrados.</td></tr>
+                    <tr><td colspan="6">
+                        <div class="empty-state py-3">
+                            <i class="bi bi-arrow-left-right"></i>
+                            <p>Sin movimientos registrados.</p>
+                        </div>
+                    </td></tr>
                 {% endfor %}
                 </tbody>
             </table>
